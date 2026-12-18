@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "mariadb": "^3.5.4"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.0.26",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
