@@ -18,4 +18,4 @@ Abans d'iniciar qualsevol tasca de desenvolupament, consulta
 i requisits que s'hi defineixen.
 
 Aquesta metodologia és d'obligat compliment per a tots els agents,
-sense excepcions.
+sense excepcions..
