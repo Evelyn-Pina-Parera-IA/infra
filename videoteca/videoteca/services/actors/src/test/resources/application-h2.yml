@@ -1,0 +1,15 @@
+# Perfil "h2" para los tests: H2 en memoria (modo MariaDB) sin Docker.
+#
+# Cada clase de test aporta su propia URL de H2 via @DynamicPropertySource
+# para no compartir la base de datos en memoria entre contextos de Spring:
+# el ddl-auto create-drop destruiria el esquema del otro contexto si
+# compartieran la misma URL.
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

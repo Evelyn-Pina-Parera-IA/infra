@@ -1,0 +1,40 @@
+# Secretos y credenciales
+.env
+.env.local
+*.pem
+*.key
+*.crt
+
+# Build outputs
+node_modules/
+target/
+*.jar
+*.class
+build/
+dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# OpenCode
+.opencode/
+.opencode.zip
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Java
+*.jar

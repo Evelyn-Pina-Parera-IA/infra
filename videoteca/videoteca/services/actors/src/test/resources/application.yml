@@ -1,0 +1,10 @@
+# Configuracion comun de los tests (sin BD: la aporta el perfil "h2",
+# ver application-h2.yml). Permite que "mvn test" no dependa del stack
+# local de MariaDB (docker-compose).
+#
+# Convencion: cada clase de test usa @ActiveProfiles("h2") y su propia
+# URL de H2 via @DynamicPropertySource para no compartir la BD en memoria
+# entre contextos (el ddl-auto del perfil h2 es create-drop).
+spring:
+  jpa:
+    open-in-view: false

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md",
+    ".memory/architecture.md",
+    ".memory/current-state.md",
+    ".memory/databases.md",
+    ".memory/learnings.md",
+    ".memory/decisions.md"
+  ],
+  "mcp": {
+    "servers": {
+      "videoteca": {
+        "type": "local",
+        "command": [
+          "node",
+          "/home/alumne/server/server.mjs"
+        ],
+        "environment": {
+          "MEMORY_ROOT": "/home/alumne/Downloads/videoteca/videoteca/.memory"
+        },
+        "protocol": "legacy"
+      }
+    }
+  }
+}

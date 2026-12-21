@@ -1,0 +1,29 @@
+# Microservicio Actors — configuracion por defecto (desarrollo local)
+#
+# La BBDD es MariaDB del stack local de la videoteca (../docker-compose.yaml).
+# Para otro entorno, externalizar estas propiedades (profile, variables de entorno).
+spring:
+  application:
+    name: actors
+
+  datasource:
+    url: jdbc:mariadb://127.0.0.1:3306/videoteca
+    username: videoteca
+    password: videoteca_dev
+    driver-class-name: org.mariadb.jdbc.ClientDriver
+
+  jpa:
+    # Crea/actualiza el esquema (tabla movies) de forma automatica.
+    # Para entornos gestionados se recomienda cambiar a "validate" y usar migraciones.
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  # Hilos virtuales (JDK 25): apropiado para un servicio de IO de red/BD.
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  # 8080 lo usa phpMyAdmin del stack local; el microservicio usa 8081.
+  port: 8081

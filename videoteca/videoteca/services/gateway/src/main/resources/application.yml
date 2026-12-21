@@ -1,0 +1,43 @@
+# ==============================================================================
+# gateway — API gateway reactivo (Spring Cloud Gateway / WebFlux)
+# Puerto interno 8080; en el host se expone como 127.0.0.1:8090 (docker-compose.yaml).
+# Se registra en Eureka (contenedor `eureka`) para poder usar rutas lb://.
+# ==============================================================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # Microservicio de mensajería Kafka (services/kafka)
+            - id: kafka
+              uri: lb://kafka
+              predicates:
+                - Path=/api/messages/**
+            # Microservicio de películas (services/movies). Se resuelve vía Eureka
+            # (lb://movies) y se reescribe /api/v1/movies -> /api/movies, que es
+            # el path real expuesto por MovieController en el servicio movies.
+            - id: movies
+              uri: lb://movies
+              predicates:
+                - Path=/api/v1/movies/**
+              filters:
+                - RewritePath=/api/v1/movies(?<segment>/?.*), /api/movies$segment
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
